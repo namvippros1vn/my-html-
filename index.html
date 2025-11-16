@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiệu ứng nền và chữ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .text-container {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .hidden-text {
+            font-size: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 2s ease, transform 2s ease;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .instruction {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            opacity: 0.9;
+            transition: opacity 1s ease;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+            }
+        }
+        
+        .dog-emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+        
+        .visible-emoji {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes" id="shapesContainer"></div>
+    
+    <div class="text-container">
+        <div class="dog-emoji" id="dogEmoji">🐕</div>
+        <div class="hidden-text" id="mainText">con chó vừa bấm vào</div>
+        <div class="instruction" id="instruction">Nhấp vào màn hình để xem hiệu ứng</div>
+    </div>
+
+    <script>
+        function createFloatingShapes() {
+            const container = document.getElementById('shapesContainer');
+            const colors = [
+                'rgba(255, 154, 158, 0.2)',
+                'rgba(250, 208, 196, 0.2)',
+                'rgba(161, 196, 253, 0.2)',
+                'rgba(255, 255, 255, 0.1)'
+            ];
+            
+            for (let i = 0; i < 15; i++) {
+                const shape = document.createElement('div');
+                shape.classList.add('shape');
+                
+                const size = Math.random() * 100 + 50;
+                shape.style.width = `${size}px`;
+                shape.style.height = `${size}px`;
+                
+                shape.style.left = `${Math.random() * 100}%`;
+                shape.style.top = `${Math.random() * 100 + 100}%`;
+                
+                shape.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                shape.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                shape.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(shape);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.querySelector('body');
+            const text = document.getElementById('mainText');
+            const instruction = document.getElementById('instruction');
+            const dogEmoji = document.getElementById('dogEmoji');
+            
+            createFloatingShapes();
+            
+            body.addEventListener('click', function() {
+                text.classList.add('visible');
+                dogEmoji.classList.add('visible-emoji');
+                
+                setTimeout(function() {
+                    instruction.style.opacity = '0';
+                }, 1000);
+                
+                body.style.cursor = 'default';
+            });
+        });
+    </script>
+</body>
+</html>
